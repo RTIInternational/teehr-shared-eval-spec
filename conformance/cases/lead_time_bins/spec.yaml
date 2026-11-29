@@ -1,0 +1,16 @@
+version: 1
+name: lead-time-bins
+inputs:
+  primary:
+    dataset: usgs_streamflow
+  secondary:
+  - dataset: nwm31_short_range
+pair:
+  relation: usgs_nwm31_crosswalk
+fields:
+- {name: left, fn: lead_time_bins, edges: [PT1H, PT6H, PT12H]}
+- {name: right, fn: lead_time_bins, edges: [PT1H, PT6H, PT12H], closed: right}
+- {name: right_width, fn: lead_time_bins, width: PT6H, closed: right}
+aggregate:
+- group_by: [left, right, right_width]
+  metrics: [count]
