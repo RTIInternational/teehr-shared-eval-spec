@@ -1,0 +1,4 @@
+description: 'Lead time bins closed on the left (the default) and on the right, from the same edges
+  and width: a lead on an edge (6 h, 12 h) falls in the bin it starts when closed left and the one it
+  ends when closed right; leads before the first edge and past the last fall in the open-ended bins.'
+added: '2026-11-29'

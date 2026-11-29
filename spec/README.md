@@ -76,6 +76,11 @@ expression is still open (`spec/expressions.md`).
   (`standards/periods.md`).
 - **`fields`**: derived columns, `expr: <expression>` or a named `fn:` (`lead_time_bins`, `within`
   a layer, `attribute` of a location).
+- **`lead_time_bins`**: lead time (`value_time - reference_time`) in bins of a `width` or between
+  `edges` (ISO 8601 durations). `closed` is the end each bin includes: `left` (default) labels
+  bins `[0h, 6h)`, `right` labels them `(0h, 6h]` (an hourly forecast's leads 1–6 in one bin).
+  Leads before the first edge fall in `(-inf, first)` (`(-inf, first]` closed right), and leads
+  past the last edge in `[last, inf)` (`(last, inf)`).
 - **`filter`**: one row filter after fields, before aggregation.
 - **`aggregate`**: one or more blocks of `group_by` + `metrics`. A metric is a name or an object
   with parameters. `skill` scores against a `reference` dataset.

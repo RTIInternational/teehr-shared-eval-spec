@@ -43,6 +43,7 @@ the refusal's message must contain (messages differ between systems; the refusal
 | `hydro_metrics`, `energy_metrics` | every metric the fixture specs ask for, on real data with gaps, through a crosswalk, with units converted at pairing |
 | `undefined_results` | constant observations and a single pair give null NSE, KGE and Pearson; missing secondary values leave their pairs out |
 | `empty_series` | a group exists only if it has at least one complete pair: a series whose secondary values are all missing gets no row |
+| `lead_time_bins` | edges and widths closed `left` and `right`: a lead on an edge falls in the bin it starts or ends; open-ended bins before the first edge and past the last |
 | `threshold_units` | the same threshold in `m3/s` and `[cft_i]/s` gives the same counts |
 | `reject_bare_threshold` | a threshold without a unit is refused |
 | `reject_bare_log` | one-argument `log()` is refused |
