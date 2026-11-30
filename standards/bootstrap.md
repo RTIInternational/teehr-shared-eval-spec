@@ -20,6 +20,11 @@ them: the same spec, data and seed give the same intervals on both systems.
 | `min_count` | fewer forecast cases with values than this: null interval | 30 |
 | `year_start_month` | `year_block`: the month a year starts in (10 = US water year, 1 = calendar) | 10 |
 | `min_years` | `year_block`: fewer distinct years than this: null interval | 5 |
+| `metrics` | the stage's metrics that get intervals (names or aliases); `count` can't vary, so it never does | every metric but `count` |
+
+Every metric with an interval takes its quantiles from the same replicates, whichever `metrics`
+asks for, so leaving one out changes no other's interval. A `metrics` entry that isn't one of the
+stage's metrics, or is `count`, is refused.
 
 **Alias:** `gumboot` is `year_block` (teehr's name; its default year starts in October, as here).
 

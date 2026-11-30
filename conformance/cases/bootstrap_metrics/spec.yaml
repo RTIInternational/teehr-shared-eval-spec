@@ -1,0 +1,13 @@
+version: 1
+name: bootstrap-metrics
+inputs:
+  primary:
+    dataset: usgs_streamflow
+  secondary:
+  - dataset: nwm31_short_range
+pair:
+  relation: usgs_nwm31_crosswalk
+aggregate:
+- group_by: [primary_series_key, secondary_dataset]
+  metrics: [count, rmse, kge]
+  bootstrap: {method: iid, reps: 200, seed: 7, min_count: 2, metrics: [kge]}

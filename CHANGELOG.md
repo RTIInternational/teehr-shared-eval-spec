@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `bootstrap.md`, `spec/README.md`: `bootstrap.metrics` chooses which of a stage's metrics get
+  intervals (default: all but `count`; closes #3's open item on how an interval is asked for).
+  New conformance case `bootstrap_metrics`.
 - `spec/README.md`: `lead_time_bins` takes `closed: left | right` (default `left`), and its labels
   and open-ended bins are specified. New conformance case `lead_time_bins`.
 - `data-api.md`: TEEHR takes `unit` on reads and sends `X-Unit` (teehr-cloud-core#282); its known-difference cells say so.
