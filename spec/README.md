@@ -86,7 +86,8 @@ expression is still open (`spec/expressions.md`).
   with parameters. `skill` scores against a `reference` dataset.
 - **`bootstrap`**: optional, on an aggregate block: `method` (`iid`, `circular_block`,
   `stationary`, `year_block`), `block` (ISO 8601 days or months, or rows), `reps`, `seed`,
-  `quantiles`; the procedure is pinned in `standards/bootstrap.md`.
+  `quantiles`, and `metrics`, the stage's metrics that get intervals (default: all but `count`);
+  the procedure is pinned in `standards/bootstrap.md`.
 - **`output`**: `unit`, the evaluation unit (defaults to the primary's unit; `standards/units.md`),
   `include_pairs`, and geometry/attributes for a geospatial group key.
 - **`periods`**: optional; inline definitions of any non-shared period the spec names
