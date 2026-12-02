@@ -45,6 +45,8 @@ the refusal's message must contain (messages differ between systems; the refusal
 | `empty_series` | a group exists only if it has at least one complete pair: a series whose secondary values are all missing gets no row |
 | `bootstrap_metrics` | `bootstrap.metrics` (by alias) gives only the listed metric intervals; iid draws pinned by seed and group key |
 | `lead_time_bins` | edges and widths closed `left` and `right`: a lead on an edge falls in the bin it starts or ends; open-ended bins before the first edge and past the last |
+| `result_columns` | first-stage column names: canonical names for aliases, `_<side>` on signatures, `_<values primary column>`, `_<transform>`, `as`, bootstrap interval and skill columns |
+| `summary_columns` | later-stage `<summary>_<column>` names (an alias in `of` names the canonical column), and `as` |
 | `threshold_units` | the same threshold in `m3/s` and `[cft_i]/s` gives the same counts |
 | `reject_bare_threshold` | a threshold without a unit is refused |
 | `reject_bare_log` | one-argument `log()` is refused |

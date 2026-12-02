@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- `spec/README.md`: v1, replacing the v0 draft with the spec as TEEHR implements it (teehr-core's
+  guide, without system-specific commands). New **Result columns** section: how a metric's column
+  is named (`as`; canonical name; `_<side>` for signatures, so `average` is `average_primary`;
+  `_<values primary column>`; `_<transform>`), the columns bootstrap, skill, guards, rollups and
+  `output` add, and later stages' `<summary>_<column>`. Empty **Known differences** section.
+- `spec/evaluation-spec-v1.schema.json`: the spec's JSON Schema, generated from teehr-core's
+  models.
+- New conformance cases `result_columns` and `summary_columns`.
 - `bootstrap.md`, `spec/README.md`: `bootstrap.metrics` chooses which of a stage's metrics get
   intervals (default: all but `count`; closes #3's open item on how an interval is asked for).
   New conformance case `bootstrap_metrics`.

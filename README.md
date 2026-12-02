@@ -10,7 +10,7 @@ data, its registries, its deployment) stay in that system's repo.
 
 | Path | What |
 | --- | --- |
-| `spec/` | the evaluation spec: structure, validation, versioning |
+| `spec/` | the evaluation spec: structure, validation, result columns, versioning; `evaluation-spec-v1.schema.json`, its JSON Schema |
 | `spec/expressions.md` | the `filter` / `expr` expression language |
 | `standards/units.md` | units on spec parameters |
 | `standards/periods.md`, `periods.csv` | temporal extent: period forms and the shared rows |

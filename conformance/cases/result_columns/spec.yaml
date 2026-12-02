@@ -1,0 +1,52 @@
+version: 1
+name: result-columns
+inputs:
+  primary:
+    dataset: obs
+  secondary:
+  - dataset: sim
+  - dataset: ref
+pair:
+  relation: xw
+fields:
+- name: rise_obs
+  fn: change
+  side: primary
+  window: PT1H
+- name: rise_pred
+  fn: change
+  side: secondary
+  window: PT1H
+aggregate:
+- group_by:
+  - primary_series_key
+  - secondary_dataset
+  metrics:
+  - count
+  - average
+  - name: average
+    side: secondary
+  - kge
+  - mae
+  - name: nse
+    transform: log
+  - name: rmse
+    as: rmse_m3s
+  - name: hits
+    threshold:
+      value: 1.0
+      unit: m3/s
+    values:
+      primary: rise_obs
+      secondary: rise_pred
+  bootstrap:
+    method: iid
+    reps: 50
+    seed: 11
+    min_count: 2
+    metrics:
+    - kge
+  skill:
+    reference: ref
+    metrics:
+    - mae
