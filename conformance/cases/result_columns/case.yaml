@@ -1,0 +1,5 @@
+description: 'Result column names: the canonical name for an alias (kge, mae, nse, rmse); a signature''s
+  side (average_primary, average_secondary); a values option''s primary column (hits_rise_obs); a transform
+  (nash_sutcliffe_efficiency_log); as (rmse_m3s); interval columns (kling_gupta_efficiency_q05, _q95);
+  skill (mean_absolute_error_skill).'
+added: '2026-12-02'

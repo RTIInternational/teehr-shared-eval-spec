@@ -1,0 +1,29 @@
+version: 1
+name: summary-columns
+inputs:
+  primary:
+    dataset: obs
+  secondary:
+    dataset: sim
+pair:
+  relation: xw
+aggregate:
+- group_by:
+  - primary_series_key
+  - secondary_dataset
+  metrics:
+  - count
+  - kge
+  - average
+- group_by:
+  - secondary_dataset
+  metrics:
+  - name: median
+    of: kge
+  - name: sum
+    of: count
+  - name: mean
+    of: average_primary
+  - name: max
+    of: kge
+    as: best_kge

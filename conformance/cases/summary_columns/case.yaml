@@ -1,0 +1,5 @@
+description: A later stage's summary columns are <summary>_<column summarized> (the alias kge names kling_gupta_efficiency),
+  unless named with as.
+added: '2026-12-02'
+keys:
+- secondary_dataset
