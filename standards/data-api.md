@@ -91,14 +91,8 @@ Every error is RFC 9457 `application/problem+json`:
 | --- | --- | --- | --- |
 | Endpoint | `…/data` with `columns` and an expression `filter` | as the standard | `…/values` with structured parameters (`series_key`, `start`, `end`, `reference_time`, `member`, `unit`, `limit`, `cursor`) |
 | `filter` syntax | `spec/expressions.md` | as the standard | no expression filter |
-| Paging headers | `X-Next-Cursor`, `X-Total-Rows` | as the standard | `X-VeriRace-Next-Cursor`, `X-VeriRace-Total-Rows` |
-| 422 `title` | `Unprocessable Content` | as the standard | `Invalid request` |
-| `code` member | optional | sent | not sent yet |
-| Layer geometry in Parquet | GeoParquet `geo` metadata | as the standard | WKB without `geo` metadata |
-| GeoJSON features | `id` is the `location_key`; paging in headers | as the standard | no `id` (the key is in `properties`); `next_cursor` in the body |
-| `bbox` | as above | as the standard | as the standard |
-| `unit` on reads | `…/data` and results, converting as `units.md` says | as the standard | on `…/values` and results |
-| Response unit header | `X-Unit` | as the standard | `X-VeriRace-Unit` (results) |
+| `code` member | optional | sent | none sent yet, including `unit_not_convertible` (VeriRace sends 422 without a `code`) |
+| `unit` on reads | `…/data` and results, converting as `units.md` says; a read's `filter` sees values in that unit | as the standard | on `…/values` and results; a results `filter` compares values in the run's stored unit |
 | Layer routes | read through `…/datasets/{name}/data` | as the standard | `…/layers/{name}/features` |
 
 ## Open
