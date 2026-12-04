@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `data-api.md`, `uploads.md`: VeriRace's known differences brought up to date. VeriRace conformed
+  to the uploads standard and to the paging headers, 422 `title`, GeoParquet `geo` metadata,
+  GeoJSON `id` and `X-Unit`, so those rows are removed. Two VeriRace gaps
+  are now listed: it sends no `unit_not_convertible` `code`, and a results `filter` compares values
+  in the run's stored unit.
 - `spec/README.md`: v1, replacing the v0 draft with the spec as TEEHR implements it (teehr-core's
   guide, without system-specific commands). New **Result columns** section: how a metric's column
   is named (`as`; canonical name; `_<side>` for signatures, so `average` is `average_primary`;
