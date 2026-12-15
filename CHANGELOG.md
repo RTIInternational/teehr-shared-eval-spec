@@ -6,6 +6,9 @@
   differences go under "Known differences".
 - `timeseries.md`: new known difference, location keys: TEEHR's are the source's own IDs,
   lowercased (`usgs-01646500`, `4512772`), with source and version in the dataset.
+- `conformance`: cases name their series tables (`series_table`, a crosswalk's
+  `left_series_table` and `right_series_table`), so a system can check a crosswalk links the
+  inputs' series; the hydro case's NWM keys are native (`4512772`). Expected results unchanged.
 - `spec/README.md`: v1, replacing the v0 draft with the spec as TEEHR implements it (teehr-core's
   guide, without system-specific commands). New **Result columns** section: how a metric's column
   is named (`as`; canonical name; `_<side>` for signatures, so `average` is `average_primary`;
