@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- `GOVERNANCE.md`: for TEEHR v1, VeriRace is a guide, not a constraint (TEEHR ADR-0011, amended);
+  differences go under "Known differences".
+- `timeseries.md`: new known difference, location keys: TEEHR's are the source's own IDs,
+  lowercased (`usgs-01646500`, `4512772`), with source and version in the dataset.
+- `conformance`: cases name their series tables (`series_table`, a crosswalk's
+  `left_series_table` and `right_series_table`), so a system can check a crosswalk links the
+  inputs' series; the NWM cases' keys are native (`4512772`). Expected results unchanged.
+- `spec/README.md`, `pair`: a crosswalk must link the primary input's series table to each
+  secondary's, and pairing on `series_key` or `location_key` pairs only within a location layer
+  (else a series table).
 - `spec/README.md`: v1, replacing the v0 draft with the spec as TEEHR implements it (teehr-core's
   guide, without system-specific commands). New **Result columns** section: how a metric's column
   is named (`as`; canonical name; `_<side>` for signatures, so `average` is `average_primary`;

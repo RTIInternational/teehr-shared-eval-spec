@@ -9,6 +9,10 @@ API contract. Not: storage layout, registries one system keeps for itself, or de
 When a system decides differently on something that isn't shared, note it under "Known
 differences" in the relevant standard so nobody has to rediscover it.
 
+For TEEHR v1, VeriRace is a guide, not a constraint (TEEHR ADR-0011, amended 2026-12-14): TEEHR
+follows it where that helps and, where a different choice is better in the long run, makes it and
+records it under "Known differences". What's agreed here still binds both systems.
+
 ## Making a change
 
 1. Open a PR. Say what changes and why, and which conformance cases it adds or changes.

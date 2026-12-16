@@ -50,3 +50,4 @@ present. Duplicate keys in one upload are refused.
 | | TEEHR | VeriRace |
 | --- | --- | --- |
 | Location layer | per series, with a dataset default | per dataset |
+| Location keys | the source's own ID, lowercased (`usgs-01646500`, NWM reach `4512772`, NWPS gauge `anaw1`); the dataset carries the source and model version, not the key, and joins refuse a crosswalk or derived dataset made for other series (TEEHR ADR-0010, amended 2026-12-14) | not set by these standards |
