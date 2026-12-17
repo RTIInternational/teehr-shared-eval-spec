@@ -4,9 +4,8 @@
 
 - `data-api.md`, `uploads.md`: VeriRace's known differences brought up to date. VeriRace conformed
   to the uploads standard and to the paging headers, 422 `title`, GeoParquet `geo` metadata,
-  GeoJSON `id` and `X-Unit`, so those rows are removed. Two VeriRace gaps
-  are now listed: it sends no `unit_not_convertible` `code`, and a results `filter` compares values
-  in the run's stored unit. `timeseries.md`: VeriRace's location key convention.
+  GeoJSON `id` and `X-Unit`, `unit_not_convertible` and results filters in the requested unit, so
+  those rows are removed or narrowed. `timeseries.md`: VeriRace's location key convention.
 - `GOVERNANCE.md`: for TEEHR v1, VeriRace is a guide, not a constraint (TEEHR ADR-0011, amended);
   differences go under "Known differences".
 - `timeseries.md`: new known difference, location keys: TEEHR's are the source's own IDs,

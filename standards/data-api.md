@@ -91,8 +91,7 @@ Every error is RFC 9457 `application/problem+json`:
 | --- | --- | --- | --- |
 | Endpoint | `…/data` with `columns` and an expression `filter` | as the standard | `…/values` with structured parameters (`series_key`, `start`, `end`, `reference_time`, `member`, `unit`, `limit`, `cursor`) |
 | `filter` syntax | `spec/expressions.md` | as the standard | no expression filter |
-| `code` member | optional | sent | none sent yet, including `unit_not_convertible` (VeriRace sends 422 without a `code`) |
-| `unit` on reads | `…/data` and results, converting as `units.md` says; a read's `filter` sees values in that unit | as the standard | on `…/values` and results; a results `filter` compares values in the run's stored unit |
+| `code` member | optional | sent | sent for `unit_not_convertible` only |
 | Layer routes | read through `…/datasets/{name}/data` | as the standard | `…/layers/{name}/features` |
 
 ## Open
