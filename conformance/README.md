@@ -22,8 +22,11 @@ Periods are `standards/periods.csv`.
 
 `inputs/datasets.yaml` lists each dataset under `datasets` with `role` (`observed`, `simulated`,
 `forecast`, `auxiliary`), `file`, and as applicable `series_file`, `variable`, `unit`, `statistic`,
-`period`, `kind` (`crosswalk`). The files follow `standards/timeseries.md` (and the data model's
-series, layer and crosswalk shapes).
+`period`, `kind` (`crosswalk`), `series_table` (default: the series file's path, without its
+extension), and a crosswalk's `left_series_table` and `right_series_table`. The names say which
+series a crosswalk links, so a system can check it (keys are source IDs); one that doesn't can
+ignore them. The files follow `standards/timeseries.md` (and the data model's series, layer and
+crosswalk shapes).
 
 `expected/results.parquet` is the final stage's table. `expected/error.yaml` gives `about`: a word
 the refusal's message must contain (messages differ between systems; the refusal doesn't).
