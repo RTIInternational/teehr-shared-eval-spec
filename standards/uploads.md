@@ -99,22 +99,7 @@ fields of its own (e.g. `seconds`).
 | | This standard | TEEHR today | VeriRace today |
 | --- | --- | --- | --- |
 | First status | `awaiting_file` | `staged` | as the standard |
-| Cancel | `POST .../cancel`, status `cancelled` | as the standard | none |
-| Layer formats | as above | as the standard | `csv`, `parquet`, `geojson` |
-| Format from extension | as above | as the standard | timeseries also `.txt`, `.tsv`; no `.json`, `.gpkg` |
 | Wide files, `time_format` | as above | none | as the standard |
-| Times without a zone | `timezone` needed | as the standard | default `UTC` |
-| Leading zeros | CSV read as text | as the standard | a layer CSV is type-sniffed (to be fixed) |
-| Preview | `columns` with `looks_like` and `sample`; `needed`, `notes`, `ingest` | as the standard | `columns` as `{name, type}`; `needs` (bare names), `problems`, `warnings` |
-| Ingest problems | 422 `errors` entries `{loc, msg, type}` | as the standard | plain strings (structured only for request validation) |
-| Timeseries mapping | as above | as the standard | no `series_key_value`, `approval_status`, `qualifier`, `location_key` |
-| Layer mapping | `location_key`, `name`, `longitude`, `latitude`, `source_layer`, `attributes` | as the standard | `key_column`, `lon`, `lat`; no `name`, `source_layer`; every other column an attribute |
-| Crosswalk mapping | `attributes` | as the standard | none (every other column kept) |
-| Crosswalk dataset sides | `left`, `right` | as the standard | `primary`, `secondary` |
-| Series locations | `mapping.location_key` | as the standard | the series key, when the dataset has a layer |
-| Dataset `source` | accepted | as the standard | none |
-| Existing dataset, other unit | converted on load | as the standard | refused |
-| Result | `dataset`, `series_added`, `notes` | as the standard | `series`; `layer` / `crosswalk` in place of `dataset`; crosswalk `primary_matched` / `secondary_matched` in place of `notes`; also `seconds` |
 
-VeriRace conforms as one change set after this is agreed; TEEHR's changes are the "TEEHR today"
-rows.
+VeriRace conformed on 2026-11-16, so its column is "as the standard"; TEEHR's changes are the
+"TEEHR today" rows.
